@@ -8,7 +8,7 @@ export const SITE = {
   tagline: 'Furniture · Objects · Spaces',
   // Used to build "Request Quote" / "Start an Enquiry" links.
   // Replace with the real business WhatsApp number (with country code, no +, no spaces).
-  whatsappNumber: '8613800000000',
+  whatsappNumber: '8618823141129',
   email: 'sales@shaxiao-furniture.com',
   location: 'Foshan, Guangdong · China',
   instagram: 'https://instagram.com',

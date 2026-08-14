@@ -23,41 +23,99 @@ export default function SignatureCollection({ onSelect }) {
   const total = FEATURED.length
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const panels = gsap.utils.toArray('.sig-panel')
-      gsap.set(panels, { autoAlpha: 0 })
-      gsap.set(panels[0], { autoAlpha: 1 })
+  const ctx = gsap.context(() => {
+    const panels = gsap.utils.toArray('.sig-panel')
 
-      ScrollTrigger.create({
-        trigger: wrapRef.current,
-        start: 'top top',
-        end: () => `+=${total * 100}%`,
-        pin: stickyRef.current,
-        scrub: 0.4,
-        onUpdate: (self) => {
-          const idx = Math.min(total - 1, Math.floor(self.progress * total))
-          setActive((prev) => {
-            if (prev !== idx) {
-              gsap.to(`.sig-panel-${prev}`, { autoAlpha: 0, duration: 0.5, ease: 'power2.out' })
-              gsap.fromTo(
-                `.sig-panel-${idx}`,
-                { autoAlpha: 0 },
-                { autoAlpha: 1, duration: 0.6, ease: 'power2.out' }
-              )
-              gsap.fromTo(
-                `.sig-img-${idx}`,
-                { scale: 1.12 },
-                { scale: 1, duration: 1.1, ease: 'power3.out' }
-              )
+    if (!panels.length) return
+
+    const activeRef = { current: 0 }
+
+    // Start with exactly one panel visible.
+    gsap.set(panels, {
+      autoAlpha: 0,
+      clearProps: 'transform',
+    })
+
+    gsap.set(panels[0], {
+      autoAlpha: 1,
+    })
+
+    ScrollTrigger.create({
+      trigger: wrapRef.current,
+      start: 'top top',
+      end: () => `+=${total * 100}%`,
+      pin: stickyRef.current,
+      scrub: 0.4,
+
+      onUpdate: (self) => {
+        const idx = Math.min(
+          total - 1,
+          Math.floor(self.progress * total)
+        )
+
+        if (idx === activeRef.current) return
+
+        const previous = activeRef.current
+        activeRef.current = idx
+
+        const previousPanel = panels[previous]
+        const nextPanel = panels[idx]
+
+        // Kill any unfinished transitions.
+        gsap.killTweensOf(previousPanel)
+        gsap.killTweensOf(nextPanel)
+
+        // Previous panel completely disappears.
+        gsap.to(previousPanel, {
+          autoAlpha: 0,
+          duration: 0.35,
+          ease: 'power2.out',
+          overwrite: true,
+        })
+
+        // New panel starts hidden and fades in.
+        gsap.fromTo(
+          nextPanel,
+          {
+            autoAlpha: 0,
+          },
+          {
+            autoAlpha: 1,
+            duration: 0.45,
+            ease: 'power2.out',
+            overwrite: true,
+          }
+        )
+
+        // Image entrance.
+        const nextImage = nextPanel.querySelector(
+          `.sig-img-${idx}`
+        )
+
+        if (nextImage) {
+          gsap.killTweensOf(nextImage)
+
+          gsap.fromTo(
+            nextImage,
+            {
+              scale: 1.08,
+            },
+            {
+              scale: 1,
+              duration: 0.9,
+              ease: 'power3.out',
+              overwrite: true,
             }
-            return idx
-          })
-        },
-      })
-    }, wrapRef)
-    return () => ctx.revert()
-  }, [total])
+          )
+        }
 
+        setActive(idx)
+      },
+    })
+  }, wrapRef)
+
+  return () => ctx.revert()
+}, [total])
   return (
     <section id="signature" ref={wrapRef} className="relative bg-ivory" style={{ height: `${total * 100}vh` }}>
       <div ref={stickyRef} className="h-[100svh] w-full overflow-hidden relative">

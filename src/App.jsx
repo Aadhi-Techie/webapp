@@ -11,6 +11,7 @@ import ProductGrid from './sections/ProductGrid'
 import Spaces from './sections/Spaces'
 import Editorial from './sections/Editorial'
 import FinalCTA from './sections/FinalCTA'
+import WhatsAppFloat from './components/WhatsAppFloat'
 
 export default function App() {
   const [loading, setLoading] = useState(true)
@@ -50,6 +51,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <WhatsAppFloat />
 
       <ProductModal productId={activeProduct} onClose={closeProduct} onSelect={openProduct} />
     </>

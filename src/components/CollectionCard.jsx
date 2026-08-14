@@ -58,13 +58,18 @@ export default function CollectionCard({ collection, index, onSelect }) {
   // Continuous, gentle scroll-linked depth — a very small image scale/pan as
   // the card crosses the viewport. Subtle on every breakpoint, and it's the
   // *only* motion mobile ever gets (no rotation, no cursor tilt there).
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'start 0.55'],
-  })
-  const scrollScale = useTransform(scrollYProgress, [0, 1], [1.05, 1])
-  const scrollY = useTransform(scrollYProgress, [0, 1], [10, 0])
-  const combinedScale = useTransform([scrollScale, imgScale], ([s, h]) => s * h)
+  const scrollScale = useTransform(
+  useMotionValue(0),
+  [0, 1],
+  [1, 1]
+)
+
+const scrollY = useTransform(
+  useMotionValue(0),
+  [0, 1],
+  [0, 0]
+)
+const combinedScale = useTransform([scrollScale, imgScale], ([s, h]) => s * h)
 
   const handleMove = (e) => {
     if (!canTilt || !ref.current) return
@@ -88,8 +93,12 @@ export default function CollectionCard({ collection, index, onSelect }) {
   }
 
   return (
+  <div
+    ref={ref}
+    className="relative block w-full "
+  >
+
     <motion.button
-      ref={ref}
       onMouseMove={handleMove}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
@@ -97,9 +106,13 @@ export default function CollectionCard({ collection, index, onSelect }) {
       initial={{ opacity: 0, y: 32, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: (index % 3) * 0.08 }}
+      transition={{
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1],
+        delay: (index % 3) * 0.08,
+      }}
       style={{ perspective: 1400 }}
-      className="group relative text-left"
+      className="group relative block w-full text-left"
     >
       <motion.div
         style={{
@@ -144,5 +157,6 @@ export default function CollectionCard({ collection, index, onSelect }) {
         </div>
       </motion.div>
     </motion.button>
+    </div>
   )
 }

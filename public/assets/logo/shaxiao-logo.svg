@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title>SHAXIAO Furniture logo</title>
+<desc>SHAXIAO Furniture, Crafted for the way you live.</desc>
+<rect width="1200" height="520" fill="#ffffff"/>
+<g transform="translate(600 20)">
+  <path d="M-62 55 C-18 8 48 8 74 43 C88 62 72 82 47 85 C16 89 -13 77 -34 63"
+        fill="none" stroke="#C8A46B" stroke-width="25" stroke-linecap="round"/>
+  <path d="M-68 87 C-22 110 29 102 58 78 C72 66 86 73 86 91
+           L86 111 L67 111 L67 96 C48 111 24 124 -5 125
+           L35 179 L3 179 L-21 143 L-43 179 L-76 179 L-48 128
+           C-73 121 -93 107 -105 93"
+        fill="none" stroke="#1D1D1F" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="600" y="310" text-anchor="middle"
+      font-family="Georgia, 'Times New Roman', serif" font-size="88"
+      letter-spacing="22" fill="#1D1D1F">SHAXIAO</text>
+<line x1="245" y1="355" x2="395" y2="355" stroke="#C8A46B" stroke-width="3"/>
+<text x="600" y="367" text-anchor="middle"
+      font-family="Arial, Helvetica, sans-serif" font-size="30"
+      letter-spacing="13" fill="#C8A46B">FURNITURE</text>
+<line x1="805" y1="355" x2="955" y2="355" stroke="#C8A46B" stroke-width="3"/>
+<text x="600" y="425" text-anchor="middle"
+      font-family="Arial, Helvetica, sans-serif" font-size="19"
+      letter-spacing="7" fill="#1D1D1F">CRAFTED FOR THE WAY YOU LIVE.</text>
+</svg>

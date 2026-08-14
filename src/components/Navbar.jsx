@@ -39,17 +39,21 @@ export default function Navbar({ dark }) {
         }`}
       >
         <div className="mx-auto max-w-[1800px] px-5 md:px-10 h-[76px] md:h-[92px] flex items-center justify-between">
-          <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault()
-              scrollTo('#top')
-            }}
-            className={`font-serif text-xl md:text-2xl tracking-[0.14em] ${textTone} transition-colors duration-500`}
+         <a
+         href="#top"
+         onClick={(e) => {
+          e.preventDefault()
+          scrollTo('#top')
+          }}
+          className="flex items-center shrink-0 without-border"
+          aria-label="SHAXIAO Furniture"
           >
-            {SITE.name}
-          </a>
-
+            <img
+            src="/assets/logo/shaxiao-logo-transparent.svg"
+            alt="SHAXIAO Furniture"
+            className="h-16 md:h-20 w-auto object-contain"
+            />
+            </a>
           <nav className="hidden lg:flex items-center gap-10">
             {LINKS.map((l) => (
               <button
