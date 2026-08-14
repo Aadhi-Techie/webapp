@@ -51,7 +51,7 @@ export default function Navbar({ dark }) {
             <img
             src="/assets/logo/shaxiao-logo-transparent.svg"
             alt="SHAXIAO Furniture"
-            className="h-16 md:h-20 w-auto object-contain"
+            className="h-16 md:h-16 w-auto object-contain"
             />
             </a>
           <nav className="hidden lg:flex items-center gap-10">

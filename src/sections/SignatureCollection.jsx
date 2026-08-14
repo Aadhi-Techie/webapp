@@ -68,7 +68,7 @@ export default function SignatureCollection({ onSelect }) {
         // Previous panel completely disappears.
         gsap.to(previousPanel, {
           autoAlpha: 0,
-          duration: 0.35,
+          duration: 0.20,
           ease: 'power2.out',
           overwrite: true,
         })
@@ -81,7 +81,7 @@ export default function SignatureCollection({ onSelect }) {
           },
           {
             autoAlpha: 1,
-            duration: 0.45,
+            duration: 0.05,
             ease: 'power2.out',
             overwrite: true,
           }
@@ -98,10 +98,12 @@ export default function SignatureCollection({ onSelect }) {
           gsap.fromTo(
             nextImage,
             {
-              scale: 1.08,
+              scale: 1.06,
+              y:12
             },
             {
               scale: 1,
+              y:0,
               duration: 0.9,
               ease: 'power3.out',
               overwrite: true,
@@ -117,7 +119,7 @@ export default function SignatureCollection({ onSelect }) {
   return () => ctx.revert()
 }, [total])
   return (
-    <section id="signature" ref={wrapRef} className="relative bg-ivory" style={{ height: `${total * 100}vh` }}>
+    <section id="signature" ref={wrapRef} className="relative bg-ivory" style={{ height: `${total * 100}svh` }}>
       <div ref={stickyRef} className="h-[100svh] w-full overflow-hidden relative">
         <div className="mx-auto max-w-[1800px] h-full px-5 md:px-10 pt-[110px] pb-10 flex flex-col">
           <div className="flex items-start justify-between">
